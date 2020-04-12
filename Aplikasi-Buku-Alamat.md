@@ -67,5 +67,111 @@ Tampilan proses pembuatanya sebagai berikut:
 * Membuat Component baru untuk membuat desain dialog. Melalui terminal,tuliskan perintah berikut.
  ** ng generate component tambah-alamat**
 
+![IMG_20200411_122636](https://user-images.githubusercontent.com/62324153/79064636-c2b87180-7cd4-11ea-88b8-21dab24589a5.jpg)
+
+* Pada saat komponen baru dibuat, secara otomatis sistem Angular juga 
+  menambahkan kode baru pada app.module.ts.
+
+ import { TambahAlamatComponent } from './tambah-alamat/tambah-alamat.component';
+
+  Kode baru tersebut adalah:
+
+![image](https://user-images.githubusercontent.com/62324153/79064667-fe533b80-7cd4-11ea-85d4-b34d1cace68a.png)
+
+
+* Karena komponen baru tersebut akan ditampilkan sebagai Dialog  
+  maka kita perlu menambahkan komponen tersebut pada atribut
+  EntryComponents yang ada pada app.module.ts.
+
+
+![image](https://user-images.githubusercontent.com/62324153/79064690-3b1f3280-7cd5-11ea-81f5-276933f4f227.png)
+
+* Membuat desain HTML untuk menambahkan alamat baru. 
+  Pada file tambah-alamat/tambah- alamat.component.html buatlah kode HTML berikut:
+
+![image](https://user-images.githubusercontent.com/62324153/79064707-6bff6780-7cd5-11ea-9f2c-efa2ef19297b.png)
+
+* Menambahkan perintah untuk menampilkan dialog dengan cara menambahkan 
+  kode pada file   app.component.ts.
+
+![image](https://user-images.githubusercontent.com/62324153/79064717-8f2a1700-7cd5-11ea-90a1-621968591e45.png)
+
+* Menambahkan trigger pada tombol TAMBAH ALAMAT yang ada pada Toolbar. 
+  Tombol tersebut digunakan untuk  memanggil fungsi buatAlamat() yang sudah dibuat
+  pada proses sebelum   ini. 
+  Tambahkan perintah (click)="tambahAlamat()" pada file app.component.html.
+
+![image](https://user-images.githubusercontent.com/62324153/79064738-bda7f200-7cd5-11ea-9bdc-bb027f28d84f.png)
+
+* Buatlah komponen baru dengan menuliskan perintah berikut ini pada terminal.
+
+  ng generate component detail-alamat
+
+![IMG_20200411_122636](https://user-images.githubusercontent.com/62324153/79064779-0495e780-7cd6-11ea-8371-add12428c03d.jpg)
+
+* Tambahkan kode HTML berikut ini pada detail-alamat.component.html:
+
+![image](https://user-images.githubusercontent.com/62324153/79064816-3b6bfd80-7cd6-11ea-9c75-88ed671994d2.png)
+
+* Tambahkan komponen DetailAlamatComponent pada EntryComponents dalam file app.module.ts
+  Tambahkan juga komponen DetailAlamatComponent pada app.component.ts dan buat juga fungsi 
+  untuk  membuka dialog.
+
+![image](https://user-images.githubusercontent.com/62324153/79064863-8ab22e00-7cd6-11ea-95f5-62909055c638.png)
+
+*  panggil fungsi detailAlamat() melalui tombol DETAIL pada list menu.
+
+![image](https://user-images.githubusercontent.com/62324153/79064873-9e5d9480-7cd6-11ea-87e1-d9cd62b27df0.png)
+
+
+* membuat komponen dialog-konfirmasi menggunakan perintah berikut ini. Perintah ini adalah shortcut  untuk membuat komponen baru pada Angular.
+ ng g c dialog-konfirmasi
+
+
+![78865070-250c3a80-7a67-11ea-9e63-8c9b403c99d7](https://user-images.githubusercontent.com/62324153/79064926-01e7c200-7cd7-11ea-9dde-7e65dc1e6d47.PNG)
+
+* Menambahkan DialogKonfirmasiComponent pada atribut entryComponents pada file app.module.ts.
+  Import komponen DialogKonfirmasiComponent pada app.component.ts 
+  dan tambahkan fungsi untuk menampilkan dialog.
+
+![image](https://user-images.githubusercontent.com/62324153/79064952-33608d80-7cd7-11ea-8ae7-64a234f7e89a.png)
+
+* tambahkan kode HTML pada file dialog-konfirmasi/dialog-konfirmasi.html
+
+![image](https://user-images.githubusercontent.com/62324153/79064968-54c17980-7cd7-11ea-89bc-2018133f8feb.png)
+
+* menambahkan fungsi konfirmasi() pada dialog-konfirmasi/dialog-konfirmasi.ts 
+  untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
+
+![image](https://user-images.githubusercontent.com/62324153/79064985-79b5ec80-7cd7-11ea-8405-744779724254.png)
+
+* Unduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. 
+  Ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP. 
+  Ubah nama folder menjadi rest-api.
+
+![image](https://user-images.githubusercontent.com/62324153/79065053-c4376900-7cd7-11ea-84a0-1649b474c325.png)
+
+* Pertama, kita perlu untuk memasang modul HTTP pada app.module.ts seperti tampak pada kode berikut:
+
+
+![image](https://user-images.githubusercontent.com/62324153/79065082-e4ffbe80-7cd7-11ea-945c-d75ff7f3659f.png)
+
+* Berikutnya adalah membuat api.service.ts dengan menjalankan perintah berikut ini melalui terminal
+
+![IMG_20200411_145102api](https://user-images.githubusercontent.com/62324153/79065113-0791d780-7cd8-11ea-82c8-f288d764bbab.jpg)
+
+* Perintah ng g service api akan menciptakan dua file yaitu api.service.spec.ts dan api.service.ts
+
+![image](https://user-images.githubusercontent.com/62324153/79065146-314afe80-7cd8-11ea-98b5-1d520d87248e.png)
+
+* Selanjutnya adalah membuat fungsi pada api.service.ts
+
+![image](https://user-images.githubusercontent.com/62324153/79065159-53dd1780-7cd8-11ea-8a41-77ff750f7cdc.png)
+
+
+
+
+
+
 
 
