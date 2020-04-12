@@ -169,6 +169,151 @@ Tampilan proses pembuatanya sebagai berikut:
 ![image](https://user-images.githubusercontent.com/62324153/79065159-53dd1780-7cd8-11ea-8a41-77ff750f7cdc.png)
 
 
+* Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts.
+  Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. 
+  Kode this.getData() akan mengeksekusi fungsi getData(). 
+  Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. 
+  fungsi tersebut adalah fungsi status() yang memanggil data dari server 
+ ** http://localhost/rest-api/index.php/api/status.**
+
+  Jalankan aplikasi Angular dan periksa halaman console pada browser. 
+  Fokus pada bagian Network dan perhatikan gambar berikut:
+
+![image](https://user-images.githubusercontent.com/62324153/79065490-cb13ab00-7cda-11ea-8d8e-bb90ff302bae.png)
+
+
+
+* Pertama, Membuat Mysql database.dengan alamat localhost/phpmyadmin. 
+  Buatlah database baru dengan nama buku_alamat
+
+![image](https://user-images.githubusercontent.com/62324153/79065520-175eeb00-7cdb-11ea-9bfb-a62d208ba83f.png)
+
+* Buatlah data sample dengan mengeksekusi kode sql berikut ini:
+INSERT INTO `alamat` (`id`, `nama`, `hp`, `email`, `alamat`, `kota`, `propinsi`,`kodepos`) VALUES (NULL, 'Hasanuddin', '0868393826', 'hasanudin@gmail.com', 'Jl. Kenangan No. 66 Umbulharjo', 'Yogyakarta', 'DIY','23456');
+dalam gambar menyeseuaikan perintah di atas.
+
+![image](https://user-images.githubusercontent.com/62324153/79065557-74f33780-7cdb-11ea-818e-dfc95e1aad46.png)
+
+* Buka file pada application/config/database.php dan isikan buku_alamat 
+  pada atribut database sesuai dengan nama database yang sudah kita buat pada langkah pertama.
+
+![image](https://user-images.githubusercontent.com/62324153/79065584-b552b580-7cdb-11ea-9238-fc7aff44de54.png)
+
+* Berikutnya buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
+
+![image](https://user-images.githubusercontent.com/62324153/79065596-d7e4ce80-7cdb-11ea-975b-e715b38054ac.png)
+
+
+* Menampilkan Data pada Aplikasi Angular
+  Pertama, update file api.service.ts sehingga menjadi seperti kode berikut:
+
+
+![image](https://user-images.githubusercontent.com/62324153/79065616-fc40ab00-7cdb-11ea-8fa8-3659c58da88a.png)
+
+
+* kedua, Update file app.component.ts.
+
+![image](https://user-images.githubusercontent.com/62324153/79065645-37db7500-7cdc-11ea-915c-e09f5fa29bb5.png)
+
+* Jalankan aplikasi Angular dan periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
+
+![image](https://user-images.githubusercontent.com/62324153/79065687-7709c600-7cdc-11ea-8150-2e9893ffd45e.png)
+
+*  update file app.component.html sehingga seperti pada kode berikut:
+
+![image](https://user-images.githubusercontent.com/62324153/79065707-97398500-7cdc-11ea-8119-8a3270940c99.png)
+
+
+
+
+* Menambahkan Data Baru
+  Pertama, buka kembali file api.service.ts dan sesuaikan kode sehingga menjadi seperti dibawah ini:
+
+![image](https://user-images.githubusercontent.com/62324153/79065735-c3550600-7cdc-11ea-8229-f457a5223d92.png)
+
+* buka file tambah-alamat.component.ts. Sesuaikan kode terhadap penambahan kode berikut:
+
+![image](https://user-images.githubusercontent.com/62324153/79065763-f0091d80-7cdc-11ea-97ef-1e72eebefcc3.png)
+
+* Ketiga, buka file tambah-alamat.component.html dan sesuaikan sehigga kode menjadi seperti berikut ini:
+
+![image](https://user-images.githubusercontent.com/62324153/79065774-0c0cbf00-7cdd-11ea-89ae-de3748a00875.png)
+
+* Keempat, tambahkan modul Form pada app.module.ts
+
+![image](https://user-images.githubusercontent.com/62324153/79065787-31013200-7cdd-11ea-9747-e616fe13f799.png)
+
+* Membuat List Daftar Alamat Otomatis Diperbarui
+
+![image](https://user-images.githubusercontent.com/62324153/79065808-4c6c3d00-7cdd-11ea-8add-6778c938c042.png)
+
+
+* Menampilkan Data
+  > `Pertama, sesuaiakan trigger pada tombol yang membuka dialog detail data 
+     pada file   app.component.html.
+  > Kedua, buka file app.component.ts dan sesuaikan kode dengan kode berikut:
+  > Ketiga, buka file detail-alamat.component.ts dan sesuaikan kode menjadi seperti berikut:
+  > Keempat, buka file detail-alamat.component.html dan sesuaikan kode menjadi seperti berikut ini:
+
+![image](https://user-images.githubusercontent.com/62324153/79065839-9bb26d80-7cdd-11ea-8806-2dd79f0e9950.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79065845-aa008980-7cdd-11ea-802e-9470f30ab279.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79065859-b7b60f00-7cdd-11ea-96ef-f074383167b5.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79065865-c3a1d100-7cdd-11ea-9a42-f68611f48671.png)
+
+*  Memperbarui Data
+
+
+> Pertama, buka file app.component.html dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, dilengkapi dengan parameter item (editAlamat(item)
+> Kedua, sesuaikan kode pada app.component.ts sehingga fungsi untuk menampilkan dialog formulir menjadi seperti berikut:
+> Ketiga, sesuaikan file tambah-alamat.component.ts menjadi seperti di bawah ini:
+
+![image](https://user-images.githubusercontent.com/62324153/79065839-9bb26d80-7cdd-11ea-8806-2dd79f0e9950.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79065923-22674a80-7cde-11ea-8d56-f61576e822e0.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79065928-2f843980-7cde-11ea-976f-32334bfa9c25.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79065952-4dea3500-7cde-11ea-9169-f3804dd482fd.png)
+
+
+* Menghapus Data
+``menambahka fungsi penghapusan data, kita perlu untuk melakukan modifikasi pada app.component.ts
+``Pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data.
+
+![image](https://user-images.githubusercontent.com/62324153/79065976-7b36e300-7cde-11ea-9e12-acab037e1a8c.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79065984-8984ff00-7cde-11ea-8988-0827117d8769.png)
+
+* Mendistribusikan Aplikasi ke Website
+Jalankan perintah berikut ini:
+
+ng build --base-href ./
+
+Perintah tersebut akan menciptakan folder dist pada proyek Angular.
+
+
+![image](https://user-images.githubusercontent.com/62324153/79066016-b89b7080-7cde-11ea-86b7-84fa709c693f.png)
+
+* Tambahan
+
+
+
+![image](https://user-images.githubusercontent.com/62324153/79066030-d963c600-7cde-11ea-9adf-634ea69d20ed.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79066037-e7b1e200-7cde-11ea-9db2-21764c29c51b.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79066042-f5fffe00-7cde-11ea-9311-29a097c72126.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79066048-031ced00-7cdf-11ea-8aab-daa6a5a090c2.png)
+
+![image](https://user-images.githubusercontent.com/62324153/79066054-0d3eeb80-7cdf-11ea-9060-1b4423a29781.png)
+
+
+
+TERIMAKASIH :)
 
 
 
